@@ -1,0 +1,30 @@
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Build output
+/bin/
+/build/
+/dist/
+
+# Broker runtime data
+/data/
+*.log
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Environment variables
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
