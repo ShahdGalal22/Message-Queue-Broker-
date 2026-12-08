@@ -1,4 +1,4 @@
-
+﻿
 # Offsets, Replay and Recovery - Task 8
 
 ## Features
@@ -40,5 +40,6 @@ to prevent concurrent offset conflicts.
 - Topic metadata is not implemented yet.
 - Round Robin state resets after restart.
 - Recovery must run without concurrent writers.
-- Actual broker crash testing is pending.
-- End-to-end integration is pending.
+- Broker process crash testing passed.
+- End-to-end integration completed and tested.
+

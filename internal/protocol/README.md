@@ -1,4 +1,4 @@
-# Communication Protocol
+﻿# Communication Protocol
 
 ## 1. Overview
 
@@ -103,12 +103,12 @@ The broker handles topic, partition, offset, and storage errors.
 
 | Field | Rule |
 |---|---|
-| Topic name | 1–64 ASCII letters, digits, underscores, or hyphens. |
-| Partitions | 1–100. |
+| Topic name | 1â€“64 ASCII letters, digits, underscores, or hyphens. |
+| Partitions | 1â€“100. |
 | Partition ID | Non-negative integer. |
 | Offset | Non-negative integer. |
 | Message | Non-empty, maximum 1 MiB. |
-| Fetch limit | 1–100 messages. |
+| Fetch limit | 1â€“100 messages. |
 | Frame size | Maximum 8 MiB, excluding the newline delimiter. |
 
 Additional rules:
@@ -290,7 +290,7 @@ go vet ./...
 - TCP framing: Completed
 - Unit testing: 56 test cases passed
 - Race detection: Passed for current tests
-- Integration testing: Pending
+- Integration testing: Passed
 
 The protocol is ready for integration with the other
 project components, subject to team review.
@@ -300,4 +300,4 @@ project components, subject to team review.
 - Response validation checks the basic response structure,
   not every operation-specific field.
 - Topic name case-sensitivity policy requires team agreement.
-- End-to-end integration testing is pending.
+- End-to-end integration testing passed.
