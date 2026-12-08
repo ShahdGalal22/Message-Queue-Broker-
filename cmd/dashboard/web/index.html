@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Kafka | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <span class="eyebrow">SYSTEM PROGRAMMING PROJECT</span>
+        <h1>Mini Kafka <span>Dashboard</span></h1>
+        <p>Message Queue Broker Management</p>
+    </div>
+    <div id="brokerStatus" class="status">Checking connection...</div>
+</header>
+
+<main>
+    <section class="stats">
+        <article class="stat">
+            <span>Broker Address</span>
+            <h2 id="brokerAddress">127.0.0.1:9092</h2>
+        </article>
+        <article class="stat">
+            <span>Session Topics Created</span>
+            <h2 id="topicCount">0</h2>
+        </article>
+        <article class="stat">
+            <span>Session Messages Sent</span>
+            <h2 id="sentCount">0</h2>
+        </article>
+        <article class="stat">
+            <span>Session Messages Fetched</span>
+            <h2 id="receivedCount">0</h2>
+        </article>
+    </section>
+
+    <section class="controls">
+
+        <article class="panel">
+            <span class="tag">01 / TOPIC MANAGEMENT</span>
+            <h2>Create Topic</h2>
+            <label for="topicName">Topic Name</label>
+            <input id="topicName" value="orders">
+            <label for="partitionCount">Number of Partitions</label>
+            <input id="partitionCount" type="number" min="1" max="100" value="3">
+            <button id="createBtn">Create Topic</button>
+        </article>
+
+        <article class="panel">
+            <span class="tag">02 / PRODUCER</span>
+            <h2>Publish Message</h2>
+            <label for="producerTopic">Target Topic</label>
+            <input id="producerTopic" value="orders">
+            <label for="message">Message Content</label>
+            <textarea id="message" placeholder="Enter your message..."></textarea>
+            <button id="produceBtn">Send Message</button>
+        </article>
+
+        <article class="panel">
+            <span class="tag">03 / CONSUMER</span>
+            <h2>Fetch Messages</h2>
+            <label for="consumerTopic">Target Topic</label>
+            <input id="consumerTopic" value="orders">
+            <div class="fields">
+                <div>
+                    <label for="partition">Partition</label>
+                    <input id="partition" type="number" min="0" value="0">
+                </div>
+                <div>
+                    <label for="offset">Offset</label>
+                    <input id="offset" type="number" min="0" value="0">
+                </div>
+                <div>
+                    <label for="limit">Limit</label>
+                    <input id="limit" type="number" min="1" max="100" value="10">
+                </div>
+            </div>
+            <button id="fetchBtn">Fetch Messages</button>
+            <button id="replayBtn" class="secondary">Replay from Offset 0</button>
+            <button id="followBtn" class="secondary">Start Live Polling</button>
+        </article>
+
+    </section>
+
+    <section class="panel">
+        <span class="tag">04 / MESSAGE DISTRIBUTION</span>
+        <h2>Partition Visualization</h2>
+        <p>Messages acknowledged during this dashboard session.</p>
+        <div id="partitions" class="partitions">
+            <p class="empty">Create a topic to get started.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <span class="tag">05 / CONSUMER OUTPUT</span>
+        <h2>Received Messages</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Partition</th>
+                        <th>Offset</th>
+                        <th>Message</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="messageTable"></tbody>
+            </table>
+        </div>
+        <p id="nextOffset">Next Offset: 0</p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="tag">06 / SYSTEM EVENTS</span>
+                <h2>Activity Log</h2>
+            </div>
+            <button id="clearBtn" class="secondary small">Clear Log</button>
+        </div>
+        <div id="activityLog" class="console">
+            <div>Dashboard initialized.</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Mini Kafka &bull; Go &bull; TCP Sockets &bull; Persistent Storage
+    <br>System Programming Project
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
