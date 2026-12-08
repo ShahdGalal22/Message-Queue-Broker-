@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"sort"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/ShahdGalal22/Message-Queue-Broker-/internal/offset"
@@ -131,8 +132,26 @@ func RecoverTopics(baseDir string) ([]TopicState, error) {
 			continue
 		}
 
+		if strings.HasPrefix(entry.Name(), ".creating-") {
+			continue
+		}
+
 		name := entry.Name()
 		topicDir := filepath.Join(baseDir, name)
+
+		metadata, metadataErr := storage.LoadTopicMetadata(topicDir)
+
+		if metadataErr != nil && !os.IsNotExist(metadataErr) {
+			return nil, fmt.Errorf(
+				"invalid metadata for topic %s: %w",
+				name,
+				metadataErr,
+			)
+		}
+
+		if metadataErr == nil {
+			name = metadata.Name
+		}
 
 		files, err := os.ReadDir(topicDir)
 		if err != nil {
@@ -158,6 +177,7 @@ func RecoverTopics(baseDir string) ([]TopicState, error) {
 			}
 
 			id, err := strconv.Atoi(matches[1])
+
 			if err != nil || id < 0 || id >= 100 {
 				return nil, fmt.Errorf(
 					"invalid partition file: %s",
@@ -184,7 +204,21 @@ func RecoverTopics(baseDir string) ([]TopicState, error) {
 			)
 		}
 
-		if len(state.Partitions) == 0 {
+		if metadataErr == nil {
+			if len(state.Partitions) != metadata.Partitions {
+				return nil, fmt.Errorf(
+					"partition count mismatch for topic %s",
+					name,
+				)
+			}
+
+			if strings.ToLower(name) != entry.Name() {
+				return nil, fmt.Errorf(
+					"topic directory name mismatch: %s",
+					name,
+				)
+			}
+		} else if len(state.Partitions) == 0 {
 			continue
 		}
 
