@@ -112,3 +112,47 @@ All nine development tasks have been implemented,
 integrated, and tested.
 
 Developed as an academic System Programming project.
+
+## Web Dashboard
+
+The project includes an optional web dashboard built with HTML, CSS,
+JavaScript, and Go's standard HTTP library.
+
+### Running the Dashboard
+
+Terminal 1 - Start the broker:
+
+```powershell
+go run ./cmd/broker
+```
+
+Terminal 2 - Start the dashboard:
+
+```powershell
+go run ./cmd/dashboard
+```
+
+Open http://127.0.0.1:8080 in your browser.
+
+### Dashboard Features
+
+- Broker connection status
+- Topic creation
+- Message publishing and acknowledgment
+- Round Robin partition visualization
+- Message fetching and replay
+- Live consumer polling
+- Session statistics
+- Activity log
+
+The dashboard communicates with the existing broker through TCP sockets.
+It does not replace or modify the core broker architecture.
+
+Statistics and partition visualization reflect the current dashboard
+session, not the entire broker storage.
+
+The dashboard is intended for local demonstration only.
+
+Always use the same broker data directory when restarting
+to recover previously stored messages.
+
