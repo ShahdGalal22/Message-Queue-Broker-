@@ -1,118 +1,114 @@
-# Message Queue Broker (Mini Kafka)
+﻿# Message Queue Broker (Mini Kafka)
 
-A lightweight message queue broker built from scratch in Go
-for a university System Programming project.
+## Overview
 
-## Project Overview
+A lightweight Kafka-inspired message queue broker developed
+in Go for the System Programming course.
 
-The system allows producers to publish messages to topics
-and consumers to retrieve messages from the broker.
+## Features
 
-Messages are stored persistently on disk and organized into
-topics and partitions, with support for offsets, replay,
-recovery, and concurrent client connections.
+- TCP client-server communication.
+- JSON-based communication protocol.
+- Multiple producers and consumers.
+- Topics and partitions.
+- Round Robin message distribution.
+- Persistent append-only logs.
+- Offset management and message replay.
+- Automatic recovery after broker restart.
+- Concurrent request handling.
+- Mutex-based synchronization.
 
 ## Technologies
 
-- Go (Golang)
-- Go Standard Library
+- Go
 - TCP Sockets
-- JSON Communication Protocol
-- File System and Persistent Storage
-- Goroutines and Mutexes
+- JSON
+- Goroutines
+- Mutexes
+- WaitGroups
+- File System
 - Git and GitHub
 - GitHub Actions
 
-## System Architecture
+## Architecture
 
-Producer --> Broker --> Consumer
-
-The broker handles networking, request processing,
-topic management, message storage, and message retrieval.
-
-## Developer Tasks
-
-| Developer | Task | Location |
-|---|---|---|
-| Dev 1 | TCP Server & Networking | internal/network/ |
-| Dev 2 | Communication Protocol & Validation | internal/protocol/ |
-| Dev 3 | Broker Core | internal/broker/ |
-| Dev 4 | Producer Client | cmd/producer/ |
-| Dev 5 | Consumer Client | cmd/consumer/ |
-| Dev 6 | Topics & Partitions | internal/topic/ |
-| Dev 7 | Persistent Storage | internal/storage/ |
-| Dev 8 | Offsets, Replay & Recovery | internal/offset/ and internal/recovery/ |
-| Dev 9 | Concurrency & Synchronization | Shared packages and tests/ |
-
-## Project Structure
-
-```text
-Message-Queue-Broker/
-├── cmd/
-│   ├── broker/
-│   ├── producer/
-│   └── consumer/
-├── internal/
-│   ├── network/
-│   ├── protocol/
-│   ├── broker/
-│   ├── topic/
-│   ├── storage/
-│   ├── offset/
-│   └── recovery/
-├── tests/
-├── docs/
-├── .github/workflows/
-├── .gitignore
-├── go.mod
-└── README.md
-```
-
-## Requirements
-
-- Go 1.27.4 or a compatible newer version
-- Git
+    Producer --> TCP Broker --> Persistent Storage
+                      |
+                      v
+                Consumer (Pull)
 
 ## Running the Project
 
-After implementation, run each program in a separate terminal.
+### Requirements
 
-### Broker
+- Go installed.
+- Windows PowerShell.
 
-```bash
-go run ./cmd/broker
-```
+### Start the Broker
 
-### Producer
+    go run ./cmd/broker
 
-```bash
-go run ./cmd/producer
-```
+### Start the Producer
 
-### Consumer
+    go run ./cmd/producer -topic orders -create -partitions 3
 
-```bash
-go run ./cmd/consumer
-```
+Type messages and press Enter.
+Type /exit to disconnect.
 
-## Building and Testing
+### Start the Consumer
 
-```bash
-go build ./...
-go vet ./...
-go test ./...
-go test -race ./...
-```
+    go run ./cmd/consumer -topic orders -partition 0 -offset 0
 
-## Contribution Guidelines
+### Continuous Polling
 
-- Work on your assigned feature branch.
-- Implement and test your assigned module.
-- Coordinate shared interfaces with other developers.
-- Open a pull request to the develop branch.
-- Resolve errors before merging.
-- Do not push directly to the main branch.
+    go run ./cmd/consumer -topic orders -partition 0 -offset 0 -follow
+
+### Message Replay
+
+    go run ./cmd/consumer -topic orders -partition 0 -offset 0
+
+Messages remain in storage after consumption.
+
+## Testing
+
+    go build ./...
+    go vet ./...
+    go test -v ./...
+    go test -count=1 -race ./...
+
+## Stress Testing Results
+
+| Metric | Result |
+|---|---|
+| Concurrent producers | 10 |
+| Concurrent consumers | 4 |
+| Total messages | 1000 |
+| Acknowledged messages | 1000 |
+| Received messages | 1000 |
+| Observed message loss | 0% |
+| Duplicate offsets | 0 |
+| Race detection | Passed |
+| Throughput with race detector | 87.26 messages/sec |
+| Average produce latency | 8.75 ms |
+| Maximum produce latency | 19.21 ms |
+| Process crash recovery | Passed |
+
+Performance measurements are from local broker-core tests.
+Results may vary depending on hardware and workload.
+
+## Current Limitations
+
+- Storage operations use a shared mutex.
+- Append and read operations scan partition logs.
+- Consumer offsets are tracked in memory.
+- Consumers read one partition at a time.
+- No authentication or TLS encryption.
+- No distributed replication.
+- Power-loss durability has not been verified.
 
 ## Project Status
 
-Under Development - Initial Project Setup
+All nine development tasks have been implemented,
+integrated, and tested.
+
+Developed as an academic System Programming project.
